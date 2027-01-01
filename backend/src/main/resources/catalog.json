@@ -12,6 +12,7 @@
       "MCP"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "See official page",
     "validity": null,
     "pick": "Best for Java developers",
@@ -32,6 +33,7 @@
       "Python"
     ],
     "cost": "Free, certificate included",
+    "priceUsd": 0,
     "duration": "3 to 4 hours per week, one unit per week",
     "validity": null,
     "pick": "Best for agents",
@@ -52,6 +54,7 @@
       "Python"
     ],
     "cost": "Free to audit, Pro from $25 per month",
+    "priceUsd": 0,
     "duration": "9 h 55 min",
     "validity": null,
     "pick": null,
@@ -72,6 +75,7 @@
       "Python"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "6 hours of video, 55 lessons",
     "validity": null,
     "pick": null,
@@ -93,6 +97,7 @@
       "Python"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "See official page",
     "validity": null,
     "pick": "Best for Claude",
@@ -113,6 +118,7 @@
       "Python"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "See official page",
     "validity": null,
     "pick": null,
@@ -132,6 +138,7 @@
       "Developer tools"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "See official page",
     "validity": null,
     "pick": null,
@@ -152,6 +159,7 @@
       "Python"
     ],
     "cost": "Free, certificate included",
+    "priceUsd": 0,
     "duration": "3 to 4 hours per week, one unit per week",
     "validity": null,
     "pick": null,
@@ -173,6 +181,7 @@
       "Python"
     ],
     "cost": "Free preview, Pro from $25 per month",
+    "priceUsd": 25,
     "duration": "About a month at 5 hours per week",
     "validity": null,
     "pick": "Best for RAG",
@@ -193,6 +202,7 @@
       "Python"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "18 lessons",
     "validity": null,
     "pick": null,
@@ -214,6 +224,7 @@
       "Python"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "6 to 8 hours per week, one chapter per week",
     "validity": null,
     "pick": null,
@@ -233,6 +244,7 @@
       "Python"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "See official page",
     "validity": null,
     "pick": null,
@@ -251,6 +263,7 @@
       "AI basics"
     ],
     "cost": "Free",
+    "priceUsd": 0,
     "duration": "See official page",
     "validity": null,
     "pick": "Best without coding",
@@ -271,6 +284,7 @@
       "Microsoft Foundry"
     ],
     "cost": "Depends on the country",
+    "priceUsd": null,
     "duration": "100 minutes",
     "validity": "Free online renewal",
     "pick": "Best for developers",
@@ -291,6 +305,7 @@
       "RAG"
     ],
     "cost": "$300",
+    "priceUsd": 300,
     "duration": "180 minutes, 75 questions",
     "validity": "See official page",
     "pick": "Best for AWS teams",
@@ -311,6 +326,7 @@
       "Deployment"
     ],
     "cost": "$200",
+    "priceUsd": 200,
     "duration": "120 minutes, 60 to 70 questions",
     "validity": "2 years",
     "pick": "Best for agents",
@@ -331,6 +347,7 @@
       "MLOps"
     ],
     "cost": "$200 plus tax",
+    "priceUsd": 200,
     "duration": "2 hours",
     "validity": "2 years",
     "pick": null,
@@ -351,6 +368,7 @@
       "Data"
     ],
     "cost": "$200",
+    "priceUsd": 200,
     "duration": "90 minutes, 45 questions",
     "validity": "2 years",
     "pick": null,
@@ -370,6 +388,7 @@
       "Developer tools"
     ],
     "cost": "Depends on the country",
+    "priceUsd": null,
     "duration": "100 minutes",
     "validity": "See official page",
     "pick": null,
@@ -391,6 +410,7 @@
       "Architecture"
     ],
     "cost": "$125 (reported, not confirmed on the official page)",
+    "priceUsd": 125,
     "duration": "See official page",
     "validity": "12 months (reported)",
     "pick": null,
@@ -411,6 +431,7 @@
       "Azure"
     ],
     "cost": "Depends on the country",
+    "priceUsd": null,
     "duration": "See official page",
     "validity": "Free online renewal",
     "pick": null,
@@ -430,6 +451,7 @@
       "Python"
     ],
     "cost": "$125",
+    "priceUsd": 125,
     "duration": "1 hour",
     "validity": "2 years",
     "pick": null,
@@ -449,6 +471,7 @@
       "AI basics"
     ],
     "cost": "$100",
+    "priceUsd": 100,
     "duration": "90 minutes, 65 questions",
     "validity": "3 years",
     "pick": "Best first exam",
@@ -468,6 +491,7 @@
       "AI basics"
     ],
     "cost": "Depends on the country",
+    "priceUsd": null,
     "duration": "See official page",
     "validity": "See official page",
     "pick": null,
@@ -487,6 +511,7 @@
       "AI strategy"
     ],
     "cost": "$99 plus tax",
+    "priceUsd": 99,
     "duration": "90 minutes",
     "validity": "3 years",
     "pick": null,

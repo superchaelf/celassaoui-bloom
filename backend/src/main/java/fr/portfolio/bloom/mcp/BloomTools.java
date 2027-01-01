@@ -3,12 +3,15 @@ package fr.portfolio.bloom.mcp;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.Locale;
 
 import fr.portfolio.bloom.catalog.CatalogItem;
+import fr.portfolio.bloom.catalog.CatalogItem.Level;
 import fr.portfolio.bloom.catalog.CatalogService;
+import fr.portfolio.bloom.catalog.Criteria;
 import fr.portfolio.bloom.news.NewsService;
 import fr.portfolio.bloom.plan.PlanService;
-import fr.portfolio.bloom.search.SemanticSearch;
+import fr.portfolio.bloom.search.HybridSearch;
 import fr.portfolio.bloom.search.Source;
 import fr.portfolio.bloom.search.Source.Kind;
 
@@ -24,7 +27,7 @@ import org.springframework.stereotype.Component;
 @Component
 class BloomTools {
 
-	private final SemanticSearch search;
+	private final HybridSearch search;
 
 	private final NewsService news;
 
@@ -32,7 +35,7 @@ class BloomTools {
 
 	private final PlanService plan;
 
-	BloomTools(SemanticSearch search, NewsService news, CatalogService catalog, PlanService plan) {
+	BloomTools(HybridSearch search, NewsService news, CatalogService catalog, PlanService plan) {
 		this.search = search;
 		this.news = news;
 		this.catalog = catalog;
@@ -40,23 +43,31 @@ class BloomTools {
 	}
 
 	@McpTool(name = "search_courses",
-			description = "Searches the checked list of AI courses by meaning. Returns id, level, cost, duration and why it was chosen.",
+			description = "Searches the checked list of AI courses by meaning and by words. Returns id, level, cost, duration and why it was chosen.",
 			annotations = @McpAnnotations(readOnlyHint = true, destructiveHint = false, openWorldHint = false))
 	List<CatalogItem> searchCourses(
-			@McpToolParam(description = "Skill or goal, for example: build AI agents in Java") String query) {
-		return catalog.search(checked(query), Kind.COURSE, 5);
+			@McpToolParam(description = "Skill or goal, for example: build AI agents in Java") String query,
+			@McpToolParam(description = "Beginner, Intermediate or Advanced. Other levels are returned only if nothing matches. Leave out for all levels",
+					required = false) String level,
+			@McpToolParam(description = "Maximum price in US dollars, 0 for free only. Entries with an unknown price are then left out",
+					required = false) Integer maxPriceUsd) {
+		return catalog.search(checked(query), Kind.COURSE, criteria(level, maxPriceUsd), 5);
 	}
 
 	@McpTool(name = "search_certifications",
-			description = "Searches the checked list of AI certifications by meaning. Returns id, level, exam cost, validity and restrictions.",
+			description = "Searches the checked list of AI certifications by meaning and by words. Returns id, level, exam cost, validity and restrictions.",
 			annotations = @McpAnnotations(readOnlyHint = true, destructiveHint = false, openWorldHint = false))
 	List<CatalogItem> searchCertifications(
-			@McpToolParam(description = "Role, cloud or goal, for example: Azure agent developer") String query) {
-		return catalog.search(checked(query), Kind.CERTIFICATION, 5);
+			@McpToolParam(description = "Role, cloud or goal, for example: Azure agent developer") String query,
+			@McpToolParam(description = "Beginner, Intermediate or Advanced. Other levels are returned only if nothing matches. Leave out for all levels",
+					required = false) String level,
+			@McpToolParam(description = "Maximum price in US dollars, 0 for free only. Entries with an unknown price are then left out",
+					required = false) Integer maxPriceUsd) {
+		return catalog.search(checked(query), Kind.CERTIFICATION, criteria(level, maxPriceUsd), 5);
 	}
 
 	@McpTool(name = "search_news",
-			description = "Searches recent AI news by meaning. Leave the query empty for the newest headlines about AI in IT.",
+			description = "Searches recent AI news by meaning and by words. Leave the query empty for the newest headlines about AI in IT.",
 			annotations = @McpAnnotations(readOnlyHint = true, destructiveHint = false, openWorldHint = false))
 	List<Source> searchNews(
 			@McpToolParam(description = "Subject, or empty for the newest headlines", required = false) String query) {
@@ -80,6 +91,17 @@ class BloomTools {
 		}
 		return plan.suggest(catalogId, date, reason) ? "Suggestion saved. It waits for the person's decision."
 				: "Already suggested or already in the plan: nothing changed.";
+	}
+
+	/** Read by hand: an agent may write "Beginner" or "BEGINNER", and both are clear. */
+	private static Criteria criteria(String level, Integer maxPriceUsd) {
+		try {
+			return new Criteria(level == null || level.isBlank() ? null : Level.valueOf(level.strip().toUpperCase(Locale.ROOT)),
+					maxPriceUsd, false, "");
+		}
+		catch (IllegalArgumentException e) {
+			throw new IllegalArgumentException("The level must be Beginner, Intermediate or Advanced.");
+		}
 	}
 
 	private static String checked(String query) {
