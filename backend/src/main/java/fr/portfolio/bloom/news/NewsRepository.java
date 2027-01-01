@@ -64,6 +64,18 @@ class NewsRepository {
 			.list();
 	}
 
+	List<Article> latestMentioning(String words, int limit) {
+		return jdbc
+			.sql("SELECT " + COLUMNS + """
+					 FROM article
+					WHERE to_tsvector('english', title || ' ' || summary || ' ' || source) @@ plainto_tsquery('english', :words)
+					ORDER BY published_at DESC LIMIT :limit""")
+			.param("words", words)
+			.param("limit", limit)
+			.query(Article.class)
+			.list();
+	}
+
 	List<Article> notIndexed() {
 		return jdbc.sql("SELECT " + COLUMNS + " FROM article WHERE NOT indexed ORDER BY published_at DESC")
 			.query(Article.class)

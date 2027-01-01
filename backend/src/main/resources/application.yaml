@@ -34,8 +34,11 @@ bloom:
     # multilingual-e5-small (MIT licence), compressed ONNX version, pinned to an exact commit.
     base-url: https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78
     cache: ${user.home}/.cache/celassaoui-bloom
+  reranker:
+    # mmarco-mMiniLMv2-L12 (Apache 2.0), compressed ONNX version, pinned to an exact commit.
+    base-url: https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/1427fd652930e4ba29e8149678df786c240d8825
   search:
-    minimum-score: 0.80   # off-topic questions score up to 0.79
+    minimum-score: 0.10   # of the reranker, from 0 to 1. Off-topic questions tried so far stay under 0.04
   news:
     refresh-every: 1h
     keep-days: 45

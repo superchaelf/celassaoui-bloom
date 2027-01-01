@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 
 import fr.portfolio.bloom.news.NewsProperties.Feed;
-import fr.portfolio.bloom.search.SemanticSearch;
+import fr.portfolio.bloom.search.HybridSearch;
 import fr.portfolio.bloom.search.Source;
 import fr.portfolio.bloom.search.Source.Kind;
 import jakarta.annotation.PreDestroy;
@@ -39,7 +39,7 @@ public class NewsService {
 
 	private final NewsRepository articles;
 
-	private final SemanticSearch search;
+	private final HybridSearch search;
 
 	private final ExecutorService downloads = Executors.newFixedThreadPool(4);
 
@@ -49,7 +49,7 @@ public class NewsService {
 
 	private volatile Instant lastRefresh = Instant.EPOCH;
 
-	NewsService(NewsProperties properties, FeedReader reader, NewsRepository articles, SemanticSearch search) {
+	NewsService(NewsProperties properties, FeedReader reader, NewsRepository articles, HybridSearch search) {
 		this.properties = properties;
 		this.reader = reader;
 		this.articles = articles;
@@ -135,7 +135,7 @@ public class NewsService {
 	private void indexNewArticles() {
 		List<Article> pending = articles.notIndexed();
 		for (Article a : pending) {
-			search.index(List.of(SemanticSearch.document(a.id().toString(), Kind.NEWS, a.id().toString(), a.title(),
+			search.index(List.of(HybridSearch.document(a.id().toString(), Kind.NEWS, a.id().toString(), a.title(),
 					a.source(), a.url(), a.publishedAt().toLocalDate() + ". " + a.summary())));
 			articles.markIndexed(a.id());
 		}
@@ -157,6 +157,11 @@ public class NewsService {
 
 	public List<Source> headlines(Topic topic, int limit) {
 		return sources(articles.latestAbout(topic, limit));
+	}
+
+	/** The newest articles that hold all these words, or come from a source with that name. */
+	public List<Source> mentioning(String words, int limit) {
+		return sources(articles.latestMentioning(words, limit));
 	}
 
 	private static List<Source> sources(List<Article> latest) {

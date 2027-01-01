@@ -23,6 +23,7 @@ flowchart LR
 - **News:** nine feeds, sorted by topic. "AI in IT" hides general industry news. One broken source never blocks the others, and it is tried again every five minutes.
 - **Courses and certifications:** a hand-picked list in `backend/src/main/resources/catalog.json`. Each entry has the date it was checked. It does not update itself.
 - **Ask:** RAG over the three, in English or French, with clickable citations.
+- **Search:** by meaning (E5 vectors) and by words (PostgreSQL full text), merged by rank. A small local model then rereads the 12 best candidates and rejects the ones that do not answer. Price and level are real fields, so "the cheapest AWS exam" or "under $150" is a filter, not a guess.
 - **My plan:** the coach chooses its own tools, then suggests steps.
 
 ## The agent cannot act alone
@@ -36,7 +37,7 @@ No tool can accept a suggestion: only the web page does. The agent stops after 1
 
 ## Run it
 
-Requires Java 17+, Node 22.12+ and Python 3.11+. The first start downloads the embedding model (about 135 MB).
+Requires Java 17+, Node 22.12+ and Python 3.11+. The first start downloads the embedding model and the reranker (about 270 MB in all).
 
 ```bash
 ./start.sh
@@ -60,7 +61,7 @@ cd agent-python && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/py
 cd frontend && npx ng test --watch=false
 ```
 
-`BloomIT` also checks search quality and the plan on a real database. It empties the plan, so give it a throwaway one:
+`BloomIT` also checks search quality and the plan on a real database. It empties the plan and the articles, so give it a throwaway one:
 
 ```bash
 cd db-local && DB_PORT=5435 DB_DIR=/tmp/bloom-test node server.mjs
@@ -74,4 +75,5 @@ cd backend && BLOOM_IT=true SPRING_PROFILES_ACTIVE=local SPRING_DATASOURCE_URL='
 
 - No login: one plan, and the servers only listen on this machine.
 - Topics come from keywords, so an article is sometimes filed in the wrong place.
+- The reranker underrates news headlines. A general question about the news, without a name or "latest", can find nothing.
 - The quality of the answers written by Claude is not measured yet.

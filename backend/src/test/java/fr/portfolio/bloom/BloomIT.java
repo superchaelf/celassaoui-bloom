@@ -4,14 +4,20 @@ import java.time.LocalDate;
 import java.util.List;
 
 import fr.portfolio.bloom.catalog.CatalogItem;
+import fr.portfolio.bloom.catalog.CatalogItem.Level;
 import fr.portfolio.bloom.catalog.CatalogService;
+import fr.portfolio.bloom.catalog.Criteria;
+import fr.portfolio.bloom.news.NewsService;
 import fr.portfolio.bloom.plan.PlanService;
+import fr.portfolio.bloom.search.HybridSearch;
+import fr.portfolio.bloom.search.Source;
 import fr.portfolio.bloom.search.Source.Kind;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,7 +31,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Real database and real embedding model, without the news feeds. It empties plan_item, so point DB_URL at a
+ * Real database and real embedding model, without the news feeds. It empties plan_item and article, so point DB_URL at a
  * throwaway database (see README).
  */
 @EnabledIfEnvironmentVariable(named = "BLOOM_IT", matches = "true")
@@ -35,6 +41,12 @@ class BloomIT {
 
 	@Autowired
 	CatalogService catalog;
+
+	@Autowired
+	HybridSearch search;
+
+	@Autowired
+	NewsService news;
 
 	@Autowired
 	PlanService plan;
@@ -61,12 +73,43 @@ class BloomIT {
 			CERTIFICATION | certification for machine learning engineers    | gcp-pmle
 			""")
 	void findsTheRightEntry(Kind kind, String question, String expected) {
-		assertThat(catalog.search(question, kind, 3)).extracting(CatalogItem::id).contains(expected);
+		assertThat(catalog.sources(question, kind, 3)).extracting(Source::id).contains(expected);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "best pizza recipe", "how to fix my car engine", "recette de crêpes" })
+	void findsNothingForAnOffTopicQuestion(String question) {
+		for (Kind kind : Kind.values()) {
+			assertThat(search.search(question, kind, 3)).isEmpty();
+		}
 	}
 
 	@Test
-	void findsNothingForAnOffTopicQuestion() {
-		assertThat(catalog.search("best pizza recipe", Kind.COURSE, 3)).isEmpty();
+	void comparesPricesAndLevels() {
+		assertThat(catalog.sources("cheapest AI certification", Kind.CERTIFICATION, 3)).extracting(Source::id)
+			.startsWith("gcp-genai-leader", "aws-aif-c01");
+		assertThat(catalog.sources("cheapest AWS certification", Kind.CERTIFICATION, 3)).extracting(Source::id)
+			.startsWith("aws-aif-c01");
+		assertThat(catalog.search("AWS", Kind.CERTIFICATION, new Criteria(Level.ADVANCED, 300, false, ""), 5))
+			.extracting(CatalogItem::id)
+			.contains("aws-aip-c01")
+			.doesNotContain("aws-aif-c01");
+	}
+
+	@Test
+	void showsAnotherLevelRatherThanNothing() {
+		assertThat(catalog.sources("advanced course on RAG", Kind.COURSE, 3)).extracting(Source::id).contains("dl-rag");
+	}
+
+	@Test
+	void findsTheNewestArticlesThatMentionAName() {
+		jdbc.sql("DELETE FROM article").update();
+		article("Agents at work", "Written with OpenAI models", 3);
+		article("OpenAI opens an office", "", 1);
+		article("Something else", "", 0);
+
+		assertThat(news.mentioning("openai", 5)).extracting(Source::title)
+			.containsExactly("OpenAI opens an office", "Agents at work");
 	}
 
 	@Test
@@ -92,6 +135,16 @@ class BloomIT {
 		// A form sent by another website cannot be JSON.
 		mvc.perform(post("/api/plan").contentType(MediaType.APPLICATION_FORM_URLENCODED))
 			.andExpect(status().isUnsupportedMediaType());
+	}
+
+	private void article(String title, String summary, int daysAgo) {
+		jdbc.sql("""
+				INSERT INTO article (id, title, url, source, language, summary, topic, published_at)
+				VALUES (gen_random_uuid(), :title, 'https://x.test', 'Test', 'en', :summary, 'INDUSTRY', now() - :days * interval '1 day')""")
+			.param("title", title)
+			.param("summary", summary)
+			.param("days", daysAgo)
+			.update();
 	}
 
 	private List<String> statuses() {

@@ -26,7 +26,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/celassaoui-bloom
-          key: e5-small-761b726
+          key: e5-small-761b726-mminilm-1427fd6
       - run: ./mvnw -B test -Dtest='*Test,*IT'
         working-directory: backend
         env:

@@ -28,6 +28,15 @@ class EmbeddingConfiguration {
 				download(baseUrl + "/onnx/model_quantized.onnx", cache.resolve("model_quantized.onnx")));
 	}
 
+	/** Also local. Its files have their own folder: both models come with a "tokenizer.json". */
+	@Bean
+	Reranker reranker(@Value("${bloom.reranker.base-url}") String baseUrl,
+			@Value("${bloom.embedding.cache}") Path cache) throws IOException, OrtException {
+		Path folder = cache.resolve("reranker");
+		return new Reranker(download(baseUrl + "/tokenizer.json", folder.resolve("tokenizer.json")),
+				download(baseUrl + "/onnx/model_quint8_avx2.onnx", folder.resolve("model_quint8_avx2.onnx")));
+	}
+
 	/** Downloads once. The temporary file avoids keeping a truncated model. */
 	private static Path download(String url, Path cible) throws IOException {
 		if (Files.exists(cible)) {
