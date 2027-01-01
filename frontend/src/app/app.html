@@ -1,0 +1,29 @@
+<header>
+  <a class="brand" href="#news">
+    <img src="favicon.svg" alt="" width="48" height="48" />
+    <h1><b>CE</b>lassaoui <span>Bloom</span></h1>
+  </a>
+  <nav aria-label="Main">
+    @for (tab of tabs; track tab.view) {
+      <a [href]="'#' + tab.view" [attr.aria-current]="view() === tab.view ? 'page' : null">
+        {{ tab.label }}
+        @if (tab.view === 'plan' && suggestions(); as count) {
+          <span class="count" [attr.aria-label]="count + ' to review'">{{ count }}</span>
+        }
+      </a>
+    }
+  </nav>
+</header>
+
+<main>
+  @if (loadError() && view() !== 'news') {
+    <p class="error load-error" role="alert">
+      {{ loadError() }} <button type="button" class="button soft" (click)="load()">Try again</button>
+    </p>
+  }
+  <app-news [hidden]="view() !== 'news'" />
+  <app-catalog kind="COURSE" [hidden]="view() !== 'courses'" />
+  <app-catalog kind="CERTIFICATION" [hidden]="view() !== 'certifications'" />
+  <app-ask [hidden]="view() !== 'ask'" />
+  <app-plan [hidden]="view() !== 'plan'" />
+</main>

@@ -1,0 +1,8 @@
+# For the db-local database (without Docker): SPRING_PROFILES_ACTIVE=local
+# All its connections share one PostgreSQL session, so named prepared statements are turned off
+# (their names would clash) and the pool is limited to one connection.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5434/bloom?prepareThreshold=0
+    hikari:
+      maximum-pool-size: 1

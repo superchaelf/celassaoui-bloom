@@ -1,0 +1,42 @@
+<div class="top">
+  <div class="intro">
+    <h2>What's new in AI for IT</h2>
+    <p>
+      @if (news()?.refreshedAt; as date) { Updated {{ date | date: 'd MMM, HH:mm' }} from {{ news()!.sources.length }} sources. }
+      @if (unavailable(); as names) { Not reachable right now: {{ names }}. }
+    </p>
+  </div>
+  <div class="tools">
+    <input #box type="search" aria-label="Search the news" placeholder="Search the news" (input)="search(box.value)" />
+    <button type="button" class="button soft" [disabled]="loading()" (click)="load(true)">{{ loading() ? 'Refreshing…' : 'Refresh' }}</button>
+  </div>
+</div>
+
+<div class="chips" role="group" aria-label="Topic">
+  @for (f of filters; track f.value) {
+    <button type="button" [attr.aria-pressed]="filter() === f.value" (click)="choose(f.value)">{{ f.label }}</button>
+  }
+</div>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+@for (article of articles().slice(0, shown()); track article.id; let first = $first) {
+  <article [class.lead]="first" [attr.lang]="article.language">
+    <p class="quiet meta"><b>{{ article.source }}</b> <time [attr.datetime]="article.publishedAt">{{ article.publishedAt | date: 'd MMM y' }}</time></p>
+    <div>
+      <h3><a [href]="article.url" target="_blank" rel="noopener noreferrer">{{ article.title }}</a></h3>
+      <p>{{ article.summary }}</p>
+    </div>
+    <span class="tag" lang="en">{{ labels[article.topic] }}</span>
+  </article>
+} @empty {
+  @if (!error()) {
+    <p class="quiet">{{ news()?.articles?.length ? 'No article matches. Try another topic or other words.' : 'Gathering the latest news…' }}</p>
+  }
+}
+
+@if (articles().length > shown()) {
+  <button type="button" class="button soft more" (click)="shown.set(shown() + 20)">Show more news</button>
+}

@@ -1,0 +1,58 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: bloom
+          POSTGRES_USER: bloom
+          POSTGRES_PASSWORD: bloom
+        ports: ["5434:5432"]
+        options: --health-cmd "pg_isready -U bloom" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17, cache: maven }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/celassaoui-bloom
+          key: e5-small-761b726
+      - run: ./mvnw -B test -Dtest='*Test,*IT'
+        working-directory: backend
+        env:
+          BLOOM_IT: "true"
+
+  agent-python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent-python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: agent-python/requirements*.txt }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npx -y npm@11 ci
+      - run: npx ng test --watch=false
+      - run: npx ng build

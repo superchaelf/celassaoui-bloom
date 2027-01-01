@@ -1,0 +1,76 @@
+<div class="intro">
+  <h2>My learning plan</h2>
+  <p>Tell the coach where you want to go. It suggests courses and a certification, and you decide what joins your plan.</p>
+</div>
+
+<form (ngSubmit)="askCoach()">
+  <label class="goal">What do you want to achieve?
+    <input name="goal" [(ngModel)]="goal" required minlength="3" maxlength="500" autocomplete="off" placeholder="Build AI agents with Java and Spring" />
+  </label>
+  <label>Your level
+    <select name="level" [(ngModel)]="level">@for (l of levels; track l) { <option>{{ l }}</option> }</select>
+  </label>
+  <label>Hours per week
+    <input name="hours" type="number" min="1" max="40" required [(ngModel)]="hours" />
+  </label>
+  <button type="submit" class="button" [disabled]="running()">{{ running() ? 'Working…' : 'Suggest a path' }}</button>
+</form>
+
+<div aria-live="polite">
+  @if (steps().length && !advice()) {
+    <ol class="steps">@for (step of steps(); track $index) { <li>{{ step }}</li> }</ol>
+  }
+  @if (advice()) { <p class="advice">{{ advice() }}</p> }
+  @if (coachError()) { <p class="error" role="alert">{{ coachError() }}</p> }
+</div>
+@if (planError()) { <p class="error" role="alert">{{ planError() }}</p> }
+
+@if (suggested().length) {
+  <section>
+    <h3>Suggested by your coach</h3>
+    <ul>
+      @for (e of suggested(); track e.id) {
+        <li class="suggested">
+          <div><h4>{{ e.item.title }}</h4><p>{{ e.reason }}</p><p class="quiet">{{ e.item.provider }}. Cost: {{ e.item.cost }}. Finish by {{ e.dueDate | date: 'd MMM y' }}.</p></div>
+          <div class="actions">
+            <button type="button" class="button" [attr.aria-label]="'Accept ' + e.item.title" (click)="change(e.id, 'accept')">Accept</button>
+            <button type="button" class="button soft" [attr.aria-label]="'Decline ' + e.item.title" (click)="change(e.id, 'remove')">Decline</button>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+<section>
+  <h3>In progress</h3>
+  <ul>
+    @for (e of active(); track e.id) {
+      <li>
+        <div>
+          <h4><a [href]="e.item.url" target="_blank" rel="noopener noreferrer">{{ e.item.title }}</a></h4>
+          <p class="quiet">{{ e.item.provider }}, {{ e.item.duration }}</p>
+          <label class="date">Finish by <input #date type="date" [min]="today" [value]="e.dueDate" (change)="reschedule(e, date.value)" /></label>
+          @if (e.dueDate < today) { <p class="error">This date has passed. Pick a new one.</p> }
+        </div>
+        <div class="actions">
+          <button type="button" class="button" [attr.aria-label]="'Mark ' + e.item.title + ' as done'" (click)="change(e.id, 'complete')">Mark as done</button>
+          <button type="button" class="button soft" [attr.aria-label]="'Remove ' + e.item.title" (click)="change(e.id, 'remove')">Remove</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">Nothing yet. Ask the coach above, or add something from <a href="#courses">Courses</a> or <a href="#certifications">Certifications</a>.</li>
+    }
+  </ul>
+</section>
+
+@if (done().length) {
+  <section>
+    <h3>Done</h3>
+    <ul>
+      @for (e of done(); track e.id) {
+        <li><h4>{{ e.item.title }}</h4><button type="button" class="button soft" [attr.aria-label]="'Remove ' + e.item.title" (click)="change(e.id, 'remove')">Remove</button></li>
+      }
+    </ul>
+  </section>
+}

@@ -1,0 +1,39 @@
+<div class="intro">
+  <h2>Ask anything about AI news, courses or exams</h2>
+  <p>Answers come from the sources in this app, in English or French, with links to check them.</p>
+</div>
+
+@if (!exchanges().length) {
+  <ul class="examples">
+    @for (example of examples; track example) {
+      <li><button type="button" (click)="send(example)">{{ example }}</button></li>
+    }
+  </ul>
+}
+
+@for (exchange of exchanges(); track exchange.id) {
+  <article>
+    <h3>{{ exchange.question }}</h3>
+    <div class="answer" [class.error]="exchange.state === 'error'" aria-live="polite" [attr.aria-busy]="exchange.state === 'running'">@for (piece of pieces(exchange); track $index) {@if (piece.source; as source) {<a class="cite" [href]="source.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source ' + source.number + ': ' + source.title">{{ source.number }}</a>} @else {<span>{{ piece.text }}</span>}}@if (exchange.state === 'running' && !exchange.answer) {<span class="quiet">Looking through the sources…</span>}</div>
+    @if (exchange.sources.length) {
+      <details>
+        <summary>{{ exchange.sources.length }} sources consulted</summary>
+        <ol>
+          @for (source of exchange.sources; track source.number) {
+            <li><a [href]="source.url" target="_blank" rel="noopener noreferrer">{{ source.title }}</a> <span class="quiet">{{ source.publisher }}, {{ kinds[source.kind] }}</span></li>
+          }
+        </ol>
+      </details>
+    }
+  </article>
+}
+
+<form (ngSubmit)="send()">
+  <input name="question" [(ngModel)]="input" maxlength="1000" autocomplete="off" aria-label="Your question" placeholder="Which free course teaches MCP?" />
+  @if (running()) {
+    <button type="button" class="button soft" (click)="stop()">Stop</button>
+  } @else {
+    <button type="submit" class="button">Ask</button>
+  }
+</form>
+<div #end></div>

@@ -1,0 +1,497 @@
+[
+  {
+    "id": "ms-genai-java",
+    "kind": "COURSE",
+    "title": "Generative AI for Beginners: Java Edition",
+    "provider": "Microsoft",
+    "url": "https://github.com/microsoft/Generative-AI-for-beginners-java",
+    "level": "Beginner",
+    "skills": [
+      "Java",
+      "Spring AI",
+      "MCP"
+    ],
+    "cost": "Free",
+    "duration": "See official page",
+    "validity": null,
+    "pick": "Best for Java developers",
+    "why": "Teaches generative AI with Spring Boot 4 and Spring AI, including tool calling and MCP. A rare course that does not assume Python.",
+    "note": "The examples run on Azure AI Foundry, which may charge for usage.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "hf-agents",
+    "kind": "COURSE",
+    "title": "AI Agents Course",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+    "level": "Beginner",
+    "skills": [
+      "Agents",
+      "LangGraph",
+      "Python"
+    ],
+    "cost": "Free, certificate included",
+    "duration": "3 to 4 hours per week, one unit per week",
+    "validity": null,
+    "pick": "Best for agents",
+    "why": "From the basics to a final agent project, with hands-on work in several frameworks and a free certificate.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "dl-agentic-ai",
+    "kind": "COURSE",
+    "title": "Agentic AI",
+    "provider": "DeepLearning.AI",
+    "url": "https://www.deeplearning.ai/courses/agentic-ai/",
+    "level": "Intermediate",
+    "skills": [
+      "Agents",
+      "Evaluation",
+      "Python"
+    ],
+    "cost": "Free to audit, Pro from $25 per month",
+    "duration": "9 h 55 min",
+    "validity": null,
+    "pick": null,
+    "why": "Andrew Ng teaches the design patterns behind agents without tying you to one framework, including how to evaluate them.",
+    "note": "The certificate and graded work need the Pro subscription.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "lc-langgraph",
+    "kind": "COURSE",
+    "title": "Introduction to LangGraph",
+    "provider": "LangChain Academy",
+    "url": "https://academy.langchain.com/courses/intro-to-langgraph",
+    "level": "Intermediate",
+    "skills": [
+      "LangGraph",
+      "Agents",
+      "Python"
+    ],
+    "cost": "Free",
+    "duration": "6 hours of video, 55 lessons",
+    "validity": null,
+    "pick": null,
+    "why": "The reference course for stateful agents with memory and human approval, by the team that builds LangGraph.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "anthropic-api",
+    "kind": "COURSE",
+    "title": "Building with the Claude API",
+    "provider": "Anthropic Academy",
+    "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api",
+    "level": "Intermediate",
+    "skills": [
+      "Claude",
+      "RAG",
+      "Tool use",
+      "Python"
+    ],
+    "cost": "Free",
+    "duration": "See official page",
+    "validity": null,
+    "pick": "Best for Claude",
+    "why": "Covers the whole path to an app built on Claude: prompts, tools, RAG and agent workflows.",
+    "note": "Requires solid Python.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "anthropic-mcp",
+    "kind": "COURSE",
+    "title": "Introduction to Model Context Protocol",
+    "provider": "Anthropic Academy",
+    "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol",
+    "level": "Intermediate",
+    "skills": [
+      "MCP",
+      "Claude",
+      "Python"
+    ],
+    "cost": "Free",
+    "duration": "See official page",
+    "validity": null,
+    "pick": null,
+    "why": "Build an MCP server and client from scratch, taught by the company that created the protocol.",
+    "note": "Requires working knowledge of Python.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "anthropic-claude-code",
+    "kind": "COURSE",
+    "title": "Claude Code in Action",
+    "provider": "Anthropic Academy",
+    "url": "https://anthropic.skilljar.com/claude-code-in-action",
+    "level": "Intermediate",
+    "skills": [
+      "Claude Code",
+      "Developer tools"
+    ],
+    "cost": "Free",
+    "duration": "See official page",
+    "validity": null,
+    "pick": null,
+    "why": "Learn to steer, automate and verify a coding agent in your daily development work.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "hf-mcp",
+    "kind": "COURSE",
+    "title": "MCP Course",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/mcp-course/unit0/introduction",
+    "level": "Beginner",
+    "skills": [
+      "MCP",
+      "Agents",
+      "Python"
+    ],
+    "cost": "Free, certificate included",
+    "duration": "3 to 4 hours per week, one unit per week",
+    "validity": null,
+    "pick": null,
+    "why": "Built in partnership with Anthropic, with practical use cases and a free certificate.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "dl-rag",
+    "kind": "COURSE",
+    "title": "Retrieval Augmented Generation (RAG)",
+    "provider": "DeepLearning.AI",
+    "url": "https://www.deeplearning.ai/courses/retrieval-augmented-generation/",
+    "level": "Intermediate",
+    "skills": [
+      "RAG",
+      "Vector databases",
+      "Evaluation",
+      "Python"
+    ],
+    "cost": "Free preview, Pro from $25 per month",
+    "duration": "About a month at 5 hours per week",
+    "validity": null,
+    "pick": "Best for RAG",
+    "why": "Goes past the demo stage: hybrid search, chunking, evaluation and running RAG in production.",
+    "note": "The certificate needs the Pro subscription.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "ms-agents",
+    "kind": "COURSE",
+    "title": "AI Agents for Beginners",
+    "provider": "Microsoft",
+    "url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "level": "Beginner",
+    "skills": [
+      "Agents",
+      "Azure",
+      "Python"
+    ],
+    "cost": "Free",
+    "duration": "18 lessons",
+    "validity": null,
+    "pick": null,
+    "why": "Short lessons with code samples. A gentle way into agents if your company uses Azure.",
+    "note": "The examples use Azure, which may charge for usage.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "hf-llm",
+    "kind": "COURSE",
+    "title": "LLM Course",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "level": "Intermediate",
+    "skills": [
+      "LLMs",
+      "Fine-tuning",
+      "Transformers",
+      "Python"
+    ],
+    "cost": "Free",
+    "duration": "6 to 8 hours per week, one chapter per week",
+    "validity": null,
+    "pick": null,
+    "why": "Explains how language models work and how to fine-tune them, for those who want to look under the hood.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "google-mlcc",
+    "kind": "COURSE",
+    "title": "Machine Learning Crash Course",
+    "provider": "Google",
+    "url": "https://developers.google.com/machine-learning/crash-course",
+    "level": "Beginner",
+    "skills": [
+      "Machine learning",
+      "Python"
+    ],
+    "cost": "Free",
+    "duration": "See official page",
+    "validity": null,
+    "pick": null,
+    "why": "The clearest practical introduction to machine learning: animated videos, visualizations and exercises.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "elements-ai",
+    "kind": "COURSE",
+    "title": "Elements of AI",
+    "provider": "University of Helsinki and MinnaLearn",
+    "url": "https://www.elementsofai.com/",
+    "level": "Beginner",
+    "skills": [
+      "AI basics"
+    ],
+    "cost": "Free",
+    "duration": "See official page",
+    "validity": null,
+    "pick": "Best without coding",
+    "why": "A friendly start that needs no programming. Good for project managers, testers and analysts too.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "ms-ai-103",
+    "kind": "CERTIFICATION",
+    "title": "Azure AI Apps and Agents Developer Associate (AI-103)",
+    "provider": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+    "level": "Intermediate",
+    "skills": [
+      "Azure",
+      "Agents",
+      "Microsoft Foundry"
+    ],
+    "cost": "Depends on the country",
+    "duration": "100 minutes",
+    "validity": "Free online renewal",
+    "pick": "Best for developers",
+    "why": "The most direct proof that you can build AI apps and agents, on a cloud many employers use.",
+    "note": "Replaces AI-102, which retired on June 30, 2026.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "aws-aip-c01",
+    "kind": "CERTIFICATION",
+    "title": "AWS Certified Generative AI Developer, Professional (AIP-C01)",
+    "provider": "Amazon Web Services",
+    "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+    "level": "Advanced",
+    "skills": [
+      "AWS",
+      "Generative AI",
+      "RAG"
+    ],
+    "cost": "$300",
+    "duration": "180 minutes, 75 questions",
+    "validity": "See official page",
+    "pick": "Best for AWS teams",
+    "why": "A demanding exam about putting generative AI into production on AWS.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "nvidia-ncp-aai",
+    "kind": "CERTIFICATION",
+    "title": "Agentic AI LLMs, Professional",
+    "provider": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/",
+    "level": "Intermediate",
+    "skills": [
+      "Agents",
+      "Evaluation",
+      "Deployment"
+    ],
+    "cost": "$200",
+    "duration": "120 minutes, 60 to 70 questions",
+    "validity": "2 years",
+    "pick": "Best for agents",
+    "why": "Entirely about agents: architecture, development, deployment and governance.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "gcp-pmle",
+    "kind": "CERTIFICATION",
+    "title": "Professional Machine Learning Engineer",
+    "provider": "Google Cloud",
+    "url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+    "level": "Advanced",
+    "skills": [
+      "Google Cloud",
+      "Machine learning",
+      "MLOps"
+    ],
+    "cost": "$200 plus tax",
+    "duration": "2 hours",
+    "validity": "2 years",
+    "pick": null,
+    "why": "For engineers who train, deploy and monitor models on Google Cloud.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "databricks-genai",
+    "kind": "CERTIFICATION",
+    "title": "Generative AI Engineer Associate",
+    "provider": "Databricks",
+    "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+    "level": "Intermediate",
+    "skills": [
+      "Databricks",
+      "RAG",
+      "Data"
+    ],
+    "cost": "$200",
+    "duration": "90 minutes, 45 questions",
+    "validity": "2 years",
+    "pick": null,
+    "why": "Fits data teams that build RAG and LLM apps on Databricks.",
+    "note": "Six months of hands-on experience recommended.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "github-copilot",
+    "kind": "CERTIFICATION",
+    "title": "GitHub Copilot (GH-300)",
+    "provider": "GitHub and Microsoft",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/",
+    "level": "Intermediate",
+    "skills": [
+      "Copilot",
+      "Developer tools"
+    ],
+    "cost": "Depends on the country",
+    "duration": "100 minutes",
+    "validity": "See official page",
+    "pick": null,
+    "why": "Shows you can use an AI coding assistant well and responsibly. Useful for any developer.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "claude-architect",
+    "kind": "CERTIFICATION",
+    "title": "Claude Certified Architect, Foundations",
+    "provider": "Anthropic",
+    "url": "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification",
+    "level": "Intermediate",
+    "skills": [
+      "Claude",
+      "Agents",
+      "MCP",
+      "Architecture"
+    ],
+    "cost": "$125 (reported, not confirmed on the official page)",
+    "duration": "See official page",
+    "validity": "12 months (reported)",
+    "pick": null,
+    "why": "A close match if you build with Claude, agents and MCP.",
+    "note": "Reported as open only to employees of Anthropic partner companies. Check your eligibility first.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "ms-ab-100",
+    "kind": "CERTIFICATION",
+    "title": "Agentic AI Business Solutions Architect Expert (AB-100)",
+    "provider": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect/",
+    "level": "Advanced",
+    "skills": [
+      "Agents",
+      "Architecture",
+      "Azure"
+    ],
+    "cost": "Depends on the country",
+    "duration": "See official page",
+    "validity": "Free online renewal",
+    "pick": null,
+    "why": "For architects who design agent solutions across a whole company.",
+    "note": "You must also hold one of the required Associate certifications.",
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "nvidia-nca-genl",
+    "kind": "CERTIFICATION",
+    "title": "Generative AI LLMs, Associate",
+    "provider": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+    "level": "Beginner",
+    "skills": [
+      "LLMs",
+      "Python"
+    ],
+    "cost": "$125",
+    "duration": "1 hour",
+    "validity": "2 years",
+    "pick": null,
+    "why": "An entry-level exam on how LLM applications are built, not tied to a cloud provider.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "aws-aif-c01",
+    "kind": "CERTIFICATION",
+    "title": "AWS Certified AI Practitioner (AIF-C01)",
+    "provider": "Amazon Web Services",
+    "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+    "level": "Beginner",
+    "skills": [
+      "AWS",
+      "AI basics"
+    ],
+    "cost": "$100",
+    "duration": "90 minutes, 65 questions",
+    "validity": "3 years",
+    "pick": "Best first exam",
+    "why": "An accessible first certification with no coding, recognised by companies on AWS.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "ms-ai-901",
+    "kind": "CERTIFICATION",
+    "title": "Azure AI Fundamentals (AI-901)",
+    "provider": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+    "level": "Beginner",
+    "skills": [
+      "Azure",
+      "AI basics"
+    ],
+    "cost": "Depends on the country",
+    "duration": "See official page",
+    "validity": "See official page",
+    "pick": null,
+    "why": "A first step on Azure before AI-103.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  },
+  {
+    "id": "gcp-genai-leader",
+    "kind": "CERTIFICATION",
+    "title": "Generative AI Leader",
+    "provider": "Google Cloud",
+    "url": "https://cloud.google.com/learn/certification/generative-ai-leader",
+    "level": "Beginner",
+    "skills": [
+      "Google Cloud",
+      "AI strategy"
+    ],
+    "cost": "$99 plus tax",
+    "duration": "90 minutes",
+    "validity": "3 years",
+    "pick": null,
+    "why": "For managers and product owners who steer AI projects. Developers should choose a technical exam.",
+    "note": null,
+    "checkedOn": "2027-01-01"
+  }
+]

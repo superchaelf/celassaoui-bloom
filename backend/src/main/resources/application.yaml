@@ -1,0 +1,58 @@
+server:
+  port: 8180
+  address: 127.0.0.1   # no login yet: reachable from this machine only
+
+spring:
+  application:
+    name: celassaoui-bloom
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/bloom}
+    username: ${DB_USER:bloom}
+    password: ${DB_PASSWORD:bloom}
+    hikari:
+      maximum-pool-size: 5
+  sql:
+    init:
+      mode: always   # runs schema.sql at startup (idempotent)
+  ai:
+    model:
+      chat: none     # demo mode: no LLM call. See application-claude.yaml.
+    mcp:
+      server:
+        name: celassaoui-bloom
+        version: 1.0.0
+        protocol: streamable   # HTTP, single endpoint: /mcp
+        instructions: AI news, courses and certifications for IT professionals.
+    vectorstore:
+      pgvector:
+        initialize-schema: false   # the schema is versioned in schema.sql
+        dimensions: 384
+        index-type: none
+
+bloom:
+  embedding:
+    # multilingual-e5-small (MIT licence), compressed ONNX version, pinned to an exact commit.
+    base-url: https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78
+    cache: ${user.home}/.cache/celassaoui-bloom
+  search:
+    minimum-score: 0.80   # off-topic questions score up to 0.79
+  news:
+    refresh-every: 1h
+    keep-days: 45
+    max-per-feed: 30
+    feeds:
+      - { name: OpenAI, url: "https://openai.com/news/rss.xml", language: en, default-topic: INDUSTRY, only-ai: true }
+      - { name: Hugging Face, url: "https://huggingface.co/blog/feed.xml", language: en, default-topic: MODELS, only-ai: true }
+      - { name: Google AI, url: "https://blog.google/technology/ai/rss/", language: en, default-topic: INDUSTRY, only-ai: true }
+      - { name: GitHub, url: "https://github.blog/ai-and-ml/feed/", language: en, default-topic: DEV_TOOLS, only-ai: false }
+      - { name: AWS Machine Learning, url: "https://aws.amazon.com/blogs/machine-learning/feed/", language: en, default-topic: CLOUD, only-ai: false }
+      - { name: Microsoft Foundry, url: "https://devblogs.microsoft.com/foundry/feed/", language: en, default-topic: CLOUD, only-ai: false }
+      - { name: TechCrunch, url: "https://techcrunch.com/category/artificial-intelligence/feed/", language: en, default-topic: INDUSTRY, only-ai: true }
+      - { name: The Verge, url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", language: en, default-topic: INDUSTRY, only-ai: true }
+      - { name: ActuIA, url: "https://www.actuia.com/feed/", language: fr, default-topic: INDUSTRY, only-ai: true }
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

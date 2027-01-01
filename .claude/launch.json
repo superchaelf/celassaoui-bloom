@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "bloom", "runtimeExecutable": "bash", "runtimeArgs": ["start.sh"], "port": 4300 } ] }

@@ -1,0 +1,54 @@
+@import '@fontsource-variable/quicksand';
+
+:root {
+  --ink: #4a1236;
+  --text: #43263a;
+  --quiet: #80586f;
+  --page: #fff6fa;
+  --card: #ffffff;
+  --blush: #ffe1ec;
+  --lilac: #eee4fd;
+  --lilac-ink: #5b3a94;
+  --line: #f4d2e0;
+  --field: #b07f98;
+  --rose: #c2255c;
+  --rose-dark: #9c1747;
+  --radius: 20px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 500 16px/1.55 'Quicksand Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 { margin: 0; color: var(--ink); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: 30px; }
+p { margin: 0; }
+a { color: var(--rose); text-underline-offset: 3px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+button, input, select { font: inherit; color: inherit; }
+input, select { min-height: 44px; padding: 8px 16px; background: var(--card); border: 1px solid var(--field); border-radius: 22px; min-width: 0; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: 1px solid var(--rose); border-radius: 22px; background: var(--rose); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
+.button.soft { background: transparent; color: var(--rose); }
+.button.soft:hover { background: var(--blush); }
+.button:disabled { opacity: 0.6; cursor: default; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 40px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); font-weight: 600; cursor: pointer; }
+.chips button:hover { border-color: var(--rose); }
+.chips button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.tag { display: inline-block; padding: 2px 10px; border-radius: 12px; background: var(--lilac); color: var(--lilac-ink); font-size: 14px; font-weight: 600; }
+.quiet { color: var(--quiet); }
+.error { color: #a01414; font-weight: 600; }
+.intro { display: grid; gap: 6px; margin-bottom: 24px; }
+.intro p { max-width: 62ch; color: var(--quiet); }

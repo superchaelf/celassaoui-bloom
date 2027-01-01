@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 64" role="img" aria-label="CElassaoui Bloom">
+  <g fill="#c2255c"><circle cx="32" cy="32" r="22"/><circle cx="52.50" cy="32.00" r="11"/><circle cx="46.50" cy="46.50" r="11"/><circle cx="32.00" cy="52.50" r="11"/><circle cx="17.50" cy="46.50" r="11"/><circle cx="11.50" cy="32.00" r="11"/><circle cx="17.50" cy="17.50" r="11"/><circle cx="32.00" cy="11.50" r="11"/><circle cx="46.50" cy="17.50" r="11"/></g>
+  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 24.5A9.5 9.5 0 1 0 29 39.5"/>
+    <path d="M49 22.5H38V41.5H49M38 32H47" stroke="#ffd3e3"/>
+  </g>
+  <text x="78" y="44" font-family="Quicksand,'Avenir Next','Segoe UI',Helvetica,Arial,sans-serif" font-size="34" fill="#4a1236"><tspan font-weight="700">CE</tspan><tspan font-weight="500">lassaoui</tspan><tspan font-weight="700" fill="#c2255c" dx="9">Bloom</tspan></text>
+</svg>

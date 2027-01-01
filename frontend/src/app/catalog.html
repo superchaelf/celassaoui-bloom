@@ -1,0 +1,51 @@
+<div class="intro">
+  @if (kind() === 'COURSE') {
+    <h2>Courses worth your time</h2>
+    <p>A short, hand-picked list for IT people. Most are free.</p>
+  } @else {
+    <h2>Certifications that count</h2>
+    <p>Pick the one that matches the cloud and the role you work with. Prices are in US dollars and can change, so confirm on the official page before booking.</p>
+  }
+</div>
+
+<div class="chips" role="group" aria-label="Level">
+  @for (l of available(); track l) {
+    <button type="button" [attr.aria-pressed]="level() === l" (click)="level.set(l)">{{ l }}</button>
+  }
+</div>
+
+<ul [class.exams]="kind() === 'CERTIFICATION'">
+  @for (item of items(); track item.id) {
+    <li [class.pick]="item.pick">
+      <div class="head">
+        @if (item.pick) { <p class="badge">{{ item.pick }}</p> }
+        <h3>{{ item.title }}</h3>
+        <p class="quiet">{{ item.provider }}</p>
+      </div>
+      <div class="body">
+        <p>{{ item.why }}</p>
+        @if (item.note) { <p class="note"><b>Good to know:</b> {{ item.note }}</p> }
+        <p class="skills">@for (skill of item.skills; track skill) { <span class="tag">{{ skill }}</span> }</p>
+      </div>
+      <dl>
+        <div><dt>Level</dt><dd>{{ item.level }}</dd></div>
+        <div><dt>Cost</dt><dd>{{ item.cost }}</dd></div>
+        <div><dt>{{ kind() === 'COURSE' ? 'Time' : 'Exam' }}</dt><dd>{{ item.duration }}</dd></div>
+        @if (item.validity) { <div><dt>Validity</dt><dd>{{ item.validity }}</dd></div> }
+      </dl>
+      <div class="actions">
+        <a class="button" [href]="item.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Open ' + item.title">{{ kind() === 'COURSE' ? 'Open course' : 'Official page' }}</a>
+        @if (api.planned().has(item.id)) {
+          <a class="button soft" href="#plan">In my plan</a>
+        } @else {
+          <button type="button" class="button soft" [disabled]="adding() === item.id" [attr.aria-label]="'Add ' + item.title + ' to my plan'" (click)="add(item)">Add to plan</button>
+        }
+      </div>
+      @if (error()?.id === item.id) { <p class="error" role="alert">{{ error()!.text }}</p> }
+    </li>
+  }
+</ul>
+
+@if (items()[0]; as item) {
+  <p class="quiet checked">List last checked on {{ item.checkedOn | date: 'd MMMM y' }}.</p>
+}

@@ -1,0 +1,21 @@
+:host { display: block; max-width: 920px; margin-inline: auto; }
+form { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 24px; background: var(--lilac); border-radius: var(--radius); }
+form label { display: grid; gap: 6px; color: var(--ink); font-weight: 600; }
+.goal { flex: 1 1 100%; }
+input[type='number'] { width: 130px; }
+.steps { margin: 20px 0 0; padding-left: 24px; color: var(--quiet); }
+.advice { margin-top: 20px; white-space: pre-line; overflow-wrap: anywhere; }
+.error { margin-top: 12px; }
+section { margin-top: 40px; }
+h3 { font-size: 22px; }
+h4 { font-size: 18px; }
+ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.steps li { display: list-item; padding: 2px 0; background: none; border: 0; }
+li > div:first-child { flex: 1 1 320px; display: grid; gap: 6px; }
+.suggested { background: var(--blush); border-color: var(--blush); }
+.suggested .quiet { color: #744460; }
+.suggested .button.soft:hover { background: #ffcfe0; }
+.empty { display: block; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.date { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; }
