@@ -6,12 +6,12 @@ import java.util.regex.Pattern;
 import fr.portfolio.bloom.catalog.CatalogItem.Level;
 
 /**
- * What no search engine can compare in a text: a level, a maximum price, "the cheapest". The level and the maximum price
- * may be null.
+ * What no search engine can compare in a text: a level, a maximum price, "the cheapest", or "without
+ * coding", where they mostly see the word "coding". The level and the maximum price may be null.
  *
  * @param subject the question without these words
  */
-public record Criteria(Level level, Integer maxPriceUsd, boolean cheapestFirst, String subject) {
+public record Criteria(Level level, Integer maxPriceUsd, boolean cheapestFirst, boolean noCoding, String subject) {
 
 	private static final Pattern CHEAPEST = pattern("cheapest|least expensive|lowest price|(?:la |le |les )?moins ch[èe]re?s?");
 
@@ -27,6 +27,14 @@ public record Criteria(Level level, Integer maxPriceUsd, boolean cheapestFirst, 
 
 	private static final Pattern ADVANCED = pattern("advanced|expert|avancée?s?");
 
+	private static final Pattern NO_CODING = pattern("(?:who |qui )?(?:(?:do|does|can|is|are|am) )?(?:"
+			+ "(?:without|no|not|never|cannot|can't|don't|doesn't)(?: (?:any|to|do|know|knowing|how|need|needing|write|writing|prior)){0,4} (?:cod(?:e|ing)|program(?:ming|s)?)"
+			+ "(?: (?:background|experience|skills?|knowledge))?"
+			+ "|non[- ](?:technical|techniques?|programmers?|programmeurs?|programmeuses?|coders?|developers?|développeurs?|développeuses?)"
+			+ "|(?:sans(?: (?:avoir|savoir|à|connaissances?|en))*|(?:ne )?(?:sai[st]|savent) pas) (?:coder|code|programmer|programmation)"
+			+ "|ne (?:code|programme)(?:nt)? pas"
+			+ ")");
+
 	public static Criteria in(String question) {
 		Level level = BEGINNER.matcher(question).find() ? Level.BEGINNER
 				: INTERMEDIATE.matcher(question).find() ? Level.INTERMEDIATE
@@ -40,23 +48,24 @@ public record Criteria(Level level, Integer maxPriceUsd, boolean cheapestFirst, 
 			maximum = Integer.valueOf(price.group(1) != null ? price.group(1) : price.group(2));
 		}
 		String subject = question;
-		for (Pattern pattern : new Pattern[] { CHEAPEST, FREE, MAXIMUM, BEGINNER, INTERMEDIATE, ADVANCED }) {
+		for (Pattern pattern : new Pattern[] { CHEAPEST, FREE, MAXIMUM, BEGINNER, INTERMEDIATE, ADVANCED, NO_CODING }) {
 			subject = pattern.matcher(subject).replaceAll(" ");
 		}
-		return new Criteria(level, maximum, CHEAPEST.matcher(question).find(), subject.strip());
+		return new Criteria(level, maximum, CHEAPEST.matcher(question).find(),
+				NO_CODING.matcher(question).find(), subject.strip());
 	}
 
 	public boolean none() {
-		return level == null && maxPriceUsd == null && !cheapestFirst;
+		return level == null && maxPriceUsd == null && !cheapestFirst && !noCoding;
 	}
 
 	Criteria withoutLevel() {
-		return new Criteria(null, maxPriceUsd, cheapestFirst, subject);
+		return new Criteria(null, maxPriceUsd, cheapestFirst, noCoding, subject);
 	}
 
 	/** An unknown price is never presented as being within the budget. */
 	boolean accepts(CatalogItem item) {
-		return (level == null || item.level() == level)
+		return (level == null || item.level() == level) && (!noCoding || item.noCoding())
 				&& (maxPriceUsd == null || (item.priceUsd() != null && item.priceUsd() <= maxPriceUsd));
 	}
 

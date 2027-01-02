@@ -1,0 +1,131 @@
+{
+  "about": "Invented articles, used only to test the search. None of them describes a real event.",
+  "articles": [
+    {
+      "id": "openai-voice",
+      "daysAgo": 1,
+      "language": "en",
+      "title": "OpenAI adds a voice mode to its coding assistant",
+      "summary": "Developers can now describe a change out loud and review the edit before it is applied."
+    },
+    {
+      "id": "mcp-flaw",
+      "daysAgo": 1,
+      "language": "fr",
+      "title": "Sécurité : une faille corrigée dans un serveur MCP très utilisé",
+      "summary": "Les équipes informatiques doivent installer la nouvelle version et renouveler leurs clés d'accès."
+    },
+    {
+      "id": "mistral-small",
+      "daysAgo": 2,
+      "language": "fr",
+      "title": "Mistral publie un petit modèle ouvert pour les ordinateurs portables",
+      "summary": "Le modèle fonctionne sans connexion et répond en français comme en anglais."
+    },
+    {
+      "id": "copilot-review",
+      "daysAgo": 2,
+      "language": "en",
+      "title": "GitHub Copilot can now review pull requests in the terminal",
+      "summary": "The assistant comments on a change before it is pushed, and explains each remark."
+    },
+    {
+      "id": "injection-defenses",
+      "daysAgo": 3,
+      "language": "en",
+      "title": "Researchers list five defenses against prompt injection in AI agents",
+      "summary": "Limiting what a tool can do, and asking a person to confirm, work better than a longer prompt."
+    },
+    {
+      "id": "openai-office",
+      "daysAgo": 4,
+      "language": "en",
+      "title": "OpenAI opens an engineering office in Lisbon",
+      "summary": "The team will work on developer products and hire about fifty people."
+    },
+    {
+      "id": "mcp-hospital",
+      "daysAgo": 5,
+      "language": "en",
+      "title": "A hospital connects its internal tools to AI assistants with MCP",
+      "summary": "Staff can search schedules and procedures from one place, with the same access rights as before."
+    },
+    {
+      "id": "agent-testing",
+      "daysAgo": 6,
+      "language": "en",
+      "title": "How one bank tests its AI agents before every release",
+      "summary": "Two hundred recorded conversations are replayed, and a release is blocked if the score drops."
+    },
+    {
+      "id": "eu-rules",
+      "daysAgo": 6,
+      "language": "fr",
+      "title": "Règlement européen sur l'IA : ce que les équipes informatiques doivent documenter",
+      "summary": "Données utilisées, tests réalisés et contrôle humain : la liste des documents à préparer."
+    },
+    {
+      "id": "azure-regions",
+      "daysAgo": 7,
+      "language": "en",
+      "title": "Azure brings its agent service to two new European regions",
+      "summary": "Customers can keep the data of their agents in Europe."
+    },
+    {
+      "id": "bedrock-price",
+      "daysAgo": 8,
+      "language": "en",
+      "title": "Amazon Bedrock lowers the price of batch inference",
+      "summary": "Large jobs that can wait a few hours now cost about a third less."
+    },
+    {
+      "id": "claude-insurer",
+      "daysAgo": 9,
+      "language": "en",
+      "title": "An insurer uses Claude in production to sort claims",
+      "summary": "The model suggests a category and a priority, and an employee makes the decision."
+    },
+    {
+      "id": "power-grid",
+      "daysAgo": 10,
+      "language": "en",
+      "title": "New data centers push power grids to plan ahead",
+      "summary": "Operators ask AI companies to announce their electricity needs years in advance."
+    },
+    {
+      "id": "spring-tools",
+      "daysAgo": 11,
+      "language": "en",
+      "title": "Spring developers get simpler tool calling for language models",
+      "summary": "A Java method becomes a tool with one annotation, and its description is sent to the model."
+    },
+    {
+      "id": "hybrid-search",
+      "daysAgo": 12,
+      "language": "en",
+      "title": "Why hybrid search beats vectors alone for company documents",
+      "summary": "Product codes and names are often missed by embeddings, and found by plain keyword search."
+    },
+    {
+      "id": "tester-jobs",
+      "daysAgo": 13,
+      "language": "en",
+      "title": "Companies look for developers who can test AI systems",
+      "summary": "Job offers now ask for experience with evaluation sets, not only with prompts."
+    },
+    {
+      "id": "edge-chips",
+      "daysAgo": 14,
+      "language": "en",
+      "title": "Smaller chips make it cheaper to run language models at the edge",
+      "summary": "Shops and factories can keep their data on site."
+    },
+    {
+      "id": "fine-tuning-guide",
+      "daysAgo": 15,
+      "language": "en",
+      "title": "A guide to fine-tuning small language models on one GPU",
+      "summary": "When it is worth it, how much data is needed, and how to check the result."
+    }
+  ]
+}

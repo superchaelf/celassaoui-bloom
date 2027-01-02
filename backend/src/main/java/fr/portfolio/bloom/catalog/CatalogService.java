@@ -88,9 +88,7 @@ public class CatalogService implements ApplicationRunner {
 			return search.search(question, kind, limit);
 		}
 		if (Words.important(criteria.subject()).isEmpty()) {
-			// Only criteria, no subject: the whole list qualifies.
-			Stream<CatalogItem> matching = sorted(items.stream().filter(i -> i.kind() == kind), criteria);
-			return matching.limit(limit).map(CatalogService::source).toList();
+			return everything(kind, criteria, limit); // only criteria, no subject
 		}
 		List<Source> found = search.search(criteria.subject(), kind, items.size());
 		// Sorting by price must not bring a cheap but barely related entry to the top.
@@ -98,7 +96,15 @@ public class CatalogService implements ApplicationRunner {
 		Map<String, Source> byId = new LinkedHashMap<>();
 		found.stream().filter(s -> s.score() >= minimum).forEach(s -> byId.put(s.id(), s));
 		List<CatalogItem> relevant = byId.keySet().stream().flatMap(id -> find(id).stream()).toList();
-		return closest(relevant, criteria, limit).stream().map(item -> byId.get(item.id())).toList();
+		List<Source> closest = closest(relevant, criteria, limit).stream().map(item -> byId.get(item.id())).toList();
+		// "For a manager who cannot code": what remains describes the person, not a subject to look for.
+		return closest.isEmpty() && criteria.noCoding() ? everything(kind, criteria, limit) : closest;
+	}
+
+	private List<Source> everything(Kind kind, Criteria criteria, int limit) {
+		return sorted(items.stream().filter(i -> i.kind() == kind), criteria).limit(limit)
+			.map(CatalogService::source)
+			.toList();
 	}
 
 	/** For the agent, which gives the level and the price as parameters rather than in the text. */

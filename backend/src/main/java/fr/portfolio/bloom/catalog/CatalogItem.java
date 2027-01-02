@@ -10,9 +10,10 @@ import fr.portfolio.bloom.search.Source.Kind;
 /**
  * A course or a certification. "note" holds what to know before signing up, and may be null. "cost" is the text shown
  * to people; "priceUsd" is the same price as a number, to filter and sort: 0 if free, null if it is not known.
+ * "noCoding" is true only when the provider says so: false also means "not stated".
  */
 public record CatalogItem(String id, Kind kind, String title, String provider, String url, Level level,
-		List<String> skills, String cost, Integer priceUsd, String duration, String validity, String pick, String why, String note,
+		List<String> skills, String cost, Integer priceUsd, String duration, String validity, boolean noCoding, String pick, String why, String note,
 		LocalDate checkedOn) {
 
 	/** From the easiest to the hardest. */

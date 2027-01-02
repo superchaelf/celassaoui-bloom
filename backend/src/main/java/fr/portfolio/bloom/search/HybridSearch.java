@@ -34,6 +34,11 @@ public class HybridSearch {
 	/** The usual constant of reciprocal rank fusion: being first in one list does not crush the other list. */
 	private static final int RANK_CONSTANT = 60;
 
+	/** Settles near ties: the reranker alone cannot tell which word of the question matters most. */
+	private static final double WORDS_WEIGHT = 0.2;
+
+	private static final double EVERY_WORD = 0.999;
+
 	private final VectorStore vectorStore;
 
 	private final JdbcClient jdbc;
@@ -71,12 +76,15 @@ public class HybridSearch {
 	public List<Source> search(String question, Kind kind, int limit) {
 		List<Candidate> byMeaning = byMeaning(question, kind);
 		List<Candidate> byWords = byWords(question, kind);
+		Map<String, Double> words = new HashMap<>();
+		byWords.forEach(c -> words.put(c.id(), c.words()));
 		List<Source> sources = merge(byMeaning, byWords).stream()
 			.map(c -> c.toSource(kind, reranker.score(question, c.content())))
 			// The reranker underrates headlines. One that holds every important word of the question is kept anyway.
 			.filter(s -> s.score() >= minimumScore
-					|| byWords.stream().anyMatch(c -> c.hasEveryWord() && c.id().equals(s.id())))
-			.sorted(Comparator.comparingDouble(Source::score).reversed())
+					|| words.getOrDefault(s.id(), 0.0) > EVERY_WORD)
+			.sorted(Comparator.comparingDouble((Source s) -> s.score() + WORDS_WEIGHT * words.getOrDefault(s.id(), 0.0))
+				.reversed())
 			.limit(limit)
 			.toList();
 		List<Source> numbered = new ArrayList<>();
@@ -94,30 +102,37 @@ public class HybridSearch {
 			.build()).stream().map(document -> {
 				Map<String, Object> data = document.getMetadata();
 				return new Candidate((String) data.get("id"), (String) data.get("title"), (String) data.get("publisher"),
-						(String) data.get("url"), document.getText(), false);
+						(String) data.get("url"), document.getText(), 0);
 			}).toList();
 	}
 
-	/** Any word is enough to be found; texts with every word come first. No index: a few hundred rows. */
+	/**
+	 * Any word is enough to be found, but a rare one counts more: in "agents in Java", almost every course is about
+	 * agents and only one is about Java. No index: a few hundred rows.
+	 */
 	private List<Candidate> byWords(String question, Kind kind) {
 		String words = Words.important(question);
 		if (words.isEmpty()) {
 			return List.of();
 		}
 		return jdbc.sql("""
-				WITH query AS (
-				    SELECT plainto_tsquery('english', :words) AS every,
-				           regexp_replace(plainto_tsquery('english', :words)::text, ' (&|<[-0-9]+>) ', ' | ', 'g')::tsquery AS any_word
-				), entry AS (
+				WITH entry AS MATERIALIZED (
 				    SELECT metadata, content,
 				           to_tsvector('english', content || ' ' || (metadata->>'publisher')) AS terms
 				    FROM vector_store WHERE metadata->>'kind' = :kind
+				), word AS (
+				    SELECT query, ln(1 + (SELECT count(*) FROM entry)::float
+				                         / (1 + (SELECT count(*) FROM entry WHERE terms @@ query))) AS weight
+				    FROM (SELECT plainto_tsquery('english', w) AS query FROM unnest(string_to_array(:words, ' ')) AS w) AS q
+				    WHERE numnode(query) > 0
 				)
 				SELECT metadata->>'id' AS id, metadata->>'title' AS title, metadata->>'publisher' AS publisher,
-				       metadata->>'url' AS url, content, terms @@ every AS has_every_word
-				FROM entry, query
-				WHERE terms @@ any_word
-				ORDER BY has_every_word DESC, ts_rank(terms, any_word) DESC, id
+				       metadata->>'url' AS url, content,
+				       sum(weight) FILTER (WHERE terms @@ query) / sum(weight) AS words
+				FROM entry, word
+				GROUP BY metadata, content
+				HAVING bool_or(terms @@ query)
+				ORDER BY words DESC, id
 				LIMIT :limit""")
 			.param("words", words)
 			.param("kind", kind.name())
@@ -144,7 +159,8 @@ public class HybridSearch {
 			.toList();
 	}
 
-	record Candidate(String id, String title, String publisher, String url, String content, boolean hasEveryWord) {
+	/** @param words share of the important words of the question it holds, from 0 to 1, rare words counting more */
+	record Candidate(String id, String title, String publisher, String url, String content, double words) {
 
 		Source toSource(Kind kind, double score) {
 			return new Source(0, kind, id, title, publisher, url, content.substring(content.indexOf('\n') + 1), score);
