@@ -23,7 +23,7 @@ flowchart LR
 - **News:** nine feeds, sorted by topic. "AI in IT" hides general industry news. One broken source never blocks the others, and it is tried again every five minutes.
 - **Courses and certifications:** a hand-picked list in `backend/src/main/resources/catalog.json`. Each entry has the date it was checked. It does not update itself.
 - **Ask:** RAG over the three, in English or French, with clickable citations.
-- **Search:** by meaning (E5 vectors) and by words (PostgreSQL full text), merged by rank. A small local model then rereads the 12 best candidates and rejects the ones that do not answer. Price and level are real fields, so "the cheapest AWS exam" or "under $150" is a filter, not a guess.
+- **Search:** by meaning (E5 vectors) and by words (PostgreSQL full text), merged by rank. A small local model then rereads the 12 best candidates and rejects the ones that do not answer. A rare word of the question, such as "Java", counts more than a common one. Price, level and "no coding needed" are real fields, so "the cheapest AWS exam" or "without coding" is a filter, not a guess.
 - **My plan:** the coach chooses its own tools, then suggests steps.
 
 ## The agent cannot act alone
@@ -71,9 +71,35 @@ cd db-local && DB_PORT=5435 DB_DIR=/tmp/bloom-test node server.mjs
 cd backend && BLOOM_IT=true SPRING_PROFILES_ACTIVE=local SPRING_DATASOURCE_URL='jdbc:postgresql://localhost:5435/bloom?prepareThreshold=0' ./mvnw test -Dtest=BloomIT
 ```
 
+## Measure it
+
+Fifty questions in `backend/src/test/resources/eval/questions.json` list the sources each one should find. The news is replaced by 18 invented articles, so the score does not move with the day's news.
+
+**Search** (free, also runs in CI, which fails if the score drops). The report is in `backend/target/eval/search.md`. Start the throwaway database above, then:
+
+```bash
+cd backend && BLOOM_IT=true SPRING_PROFILES_ACTIVE=local SPRING_DATASOURCE_URL='jdbc:postgresql://localhost:5435/bloom?prepareThreshold=0' ./mvnw test -Dtest=SearchEvalIT
+```
+
+| Version | Questions that pass | Off-topic rejected | Mean reciprocal rank |
+|---|---|---|---|
+| Vectors only | 40 of 50 | 5 of 7 | 0.82 |
+| Hybrid search and reranker | 47 of 50 | 7 of 7 | 0.94 |
+| Rare words count more, "no coding" is a field | 50 of 50 | 7 of 7 | 1.00 |
+
+**Claude's answers** (real calls, roughly $1 to $3 by estimate, never in CI). Code checks the citations, the facts, the length and the format. A second model, `claude-sonnet-5-6` unless `JUDGE_MODEL` says otherwise, checks that each claim is in the sources, that the question is answered, and the language. Set `ANTHROPIC_API_KEY` yourself, start the same database, then:
+
+```bash
+cd backend && BLOOM_EVAL_ANSWERS=true SPRING_PROFILES_ACTIVE=local,claude SPRING_DATASOURCE_URL='jdbc:postgresql://localhost:5435/bloom?prepareThreshold=0' ./mvnw test -Dtest=AnswerEvalIT
+```
+
+Every answer is kept in `backend/target/eval/answers.json`. Read some: a judge can be wrong too.
+
+The last line was obtained after studying the three failures, so it is flattering. On 24 new questions written before that change, it went from 22 to 23. The questions were written by the author of the search, not taken from real users, and 50 is a small number: a change of one or two questions proves little.
+
 ## Limits
 
 - No login: one plan, and the servers only listen on this machine.
 - Topics come from keywords, so an article is sometimes filed in the wrong place.
 - The reranker underrates news headlines. A general question about the news, without a name or "latest", can find nothing.
-- The quality of the answers written by Claude is not measured yet.
+- The answers written by Claude can be scored (see above), but have not been yet.

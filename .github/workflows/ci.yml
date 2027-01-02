@@ -31,6 +31,10 @@ jobs:
         working-directory: backend
         env:
           BLOOM_IT: "true"
+      - name: Show the search score
+        if: always()
+        run: cat target/eval/search.md >> "$GITHUB_STEP_SUMMARY" || true
+        working-directory: backend
 
   agent-python:
     runs-on: ubuntu-latest

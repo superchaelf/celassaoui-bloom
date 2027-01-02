@@ -50,8 +50,9 @@ class BloomTools {
 			@McpToolParam(description = "Beginner, Intermediate or Advanced. Other levels are returned only if nothing matches. Leave out for all levels",
 					required = false) String level,
 			@McpToolParam(description = "Maximum price in US dollars, 0 for free only. Entries with an unknown price are then left out",
-					required = false) Integer maxPriceUsd) {
-		return catalog.search(checked(query), Kind.COURSE, criteria(level, maxPriceUsd), 5);
+					required = false) Integer maxPriceUsd,
+			@McpToolParam(description = "True to keep only what needs no programming. In the results, noCoding false means required or not stated", required = false) Boolean noCoding) {
+		return catalog.search(checked(query), Kind.COURSE, criteria(level, maxPriceUsd, noCoding), 5);
 	}
 
 	@McpTool(name = "search_certifications",
@@ -62,8 +63,9 @@ class BloomTools {
 			@McpToolParam(description = "Beginner, Intermediate or Advanced. Other levels are returned only if nothing matches. Leave out for all levels",
 					required = false) String level,
 			@McpToolParam(description = "Maximum price in US dollars, 0 for free only. Entries with an unknown price are then left out",
-					required = false) Integer maxPriceUsd) {
-		return catalog.search(checked(query), Kind.CERTIFICATION, criteria(level, maxPriceUsd), 5);
+					required = false) Integer maxPriceUsd,
+			@McpToolParam(description = "True to keep only what needs no programming. In the results, noCoding false means required or not stated", required = false) Boolean noCoding) {
+		return catalog.search(checked(query), Kind.CERTIFICATION, criteria(level, maxPriceUsd, noCoding), 5);
 	}
 
 	@McpTool(name = "search_news",
@@ -94,10 +96,10 @@ class BloomTools {
 	}
 
 	/** Read by hand: an agent may write "Beginner" or "BEGINNER", and both are clear. */
-	private static Criteria criteria(String level, Integer maxPriceUsd) {
+	private static Criteria criteria(String level, Integer maxPriceUsd, Boolean noCoding) {
 		try {
 			return new Criteria(level == null || level.isBlank() ? null : Level.valueOf(level.strip().toUpperCase(Locale.ROOT)),
-					maxPriceUsd, false, "");
+					maxPriceUsd, false, Boolean.TRUE.equals(noCoding), "");
 		}
 		catch (IllegalArgumentException e) {
 			throw new IllegalArgumentException("The level must be Beginner, Intermediate or Advanced.");

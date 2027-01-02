@@ -24,7 +24,7 @@ class HybridSearchTest {
 	}
 
 	private static Candidate text(String id) {
-		return new Candidate(id, id, "P", "https://x.test", id, false);
+		return new Candidate(id, id, "P", "https://x.test", id, 0);
 	}
 
 }

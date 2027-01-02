@@ -90,7 +90,7 @@ class BloomIT {
 			.startsWith("gcp-genai-leader", "aws-aif-c01");
 		assertThat(catalog.sources("cheapest AWS certification", Kind.CERTIFICATION, 3)).extracting(Source::id)
 			.startsWith("aws-aif-c01");
-		assertThat(catalog.search("AWS", Kind.CERTIFICATION, new Criteria(Level.ADVANCED, 300, false, ""), 5))
+		assertThat(catalog.search("AWS", Kind.CERTIFICATION, new Criteria(Level.ADVANCED, 300, false, false, ""), 5))
 			.extracting(CatalogItem::id)
 			.contains("aws-aip-c01")
 			.doesNotContain("aws-aif-c01");
