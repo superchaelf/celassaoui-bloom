@@ -6,6 +6,17 @@ The latest AI news for IT people, the courses worth following and the certificat
 
 **Stack:** Java 17, Spring Boot 4.2, Spring AI 2.1, MCP, Python, LangChain, PostgreSQL + pgvector, Angular 21, Claude
 
+## App view
+
+<p align="center">
+  <img
+    src="./screenshots/bloom.png"
+    alt="Aperçu de l'application"
+    width="900"
+  />
+</p>
+
+
 ## How it works
 
 ```mermaid
@@ -97,9 +108,3 @@ Every answer is kept in `backend/target/eval/answers.json`. Read some: a judge c
 
 The last line was obtained after studying the three failures, so it is flattering. On 24 new questions written before that change, it went from 22 to 23. The questions were written by the author of the search, not taken from real users, and 50 is a small number: a change of one or two questions proves little.
 
-## Limits
-
-- No login: one plan, and the servers only listen on this machine.
-- Topics come from keywords, so an article is sometimes filed in the wrong place.
-- The reranker underrates news headlines. A general question about the news, without a name or "latest", can find nothing.
-- The answers written by Claude can be scored (see above), but have not been yet.
